@@ -65,7 +65,7 @@ const LS=(function(){
    <tr><td>Moyenne des 3 meilleurs essais (40 %)</td><td>${fmt(r.m3)} m</td><td>${fmt(r.nm,1)} / 8</td></tr>
    <tr><td>Justesse de la prévision (20 %)</td><td>écart ${r.ecart===null?'–':fmt(r.ecart)+' m'}</td><td>${fmt(r.np,1)} / 4</td></tr></table>
    <div class="tot">NOTE FINALE : ${fmt(r.total,1)} / 20</div>
-   <p class="ft">Barème : ${o.isCustom(st.ep)?'personnalisé':'par défaut'} · Mes Apps EPS – Lancers</p>`}
+   <p class="ft">Barème : ${o.isCustom(st.ep)?'personnalisé':'par défaut'} · MesAppsEPS Prof – Lancers</p>`}
   root.addEventListener('click',e=>{const p=e.target.closest('[data-ep]'),s=e.target.closest('[data-sx]');
    if(p){st.ep=p.dataset.ep;pills();calc()}if(s){st.sx=s.dataset.sx;pills();calc()}});
   root.addEventListener('input',calc);

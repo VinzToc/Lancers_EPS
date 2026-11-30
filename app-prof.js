@@ -1,4 +1,4 @@
-/* app-prof.js — version professeur de « Lancers EPS » (intégrée à Mes Apps EPS, identifiant d'application : "lancers") */
+/* app-prof.js — version professeur de « Lancers EPS » (intégrée à MesAppsEPS Prof, identifiant d'application : "lancers") */
 const APP_ID='lancers',KEY='lancers_bareme_v1';
 const $=s=>document.querySelector(s),esc=LS.esc,cp=LANCERS.cp;
 document.getElementById('ver').textContent=APP_VERSION;
@@ -16,7 +16,7 @@ const pure=(b,ep)=>JSON.stringify([b[ep].bareme,b[ep].prevision]);
 const isCustom=ep=>pure(BAR,ep)!==pure(DEF,ep);
 function sauver(){try{localStorage.setItem(KEY,JSON.stringify(BAR));return true}catch(e){return false}}
 
-/* ───── Élèves (base partagée Mes Apps EPS) ───── */
+/* ───── Élèves (base partagée MesAppsEPS Prof) ───── */
 let L=[],cur=null;
 async function elevesRefresh(){
  try{L=(await EPS.all()).sort((a,b)=>(a.nom+a.prenom).localeCompare(b.nom+b.prenom,'fr'))}catch(e){L=[]}
@@ -24,16 +24,16 @@ async function elevesRefresh(){
  const sel=$('#fc').value;
  for(const id of['#fc','#bc'])$(id).innerHTML='<option value="">Toutes les classes</option>'+cl.map(c=>`<option ${c===sel&&id==='#fc'?'selected':''}>${esc(c)}</option>`).join('');
  listeEleves();
- $('#eInfo').textContent=L.length?`${L.length} élèves dans Mes Apps EPS.`:'Aucune liste d’élèves sur cet appareil : charge le fichier .xlsx (ou le .csv Pronote), ou ouvre d’abord le portail Mes Apps EPS dans ce navigateur.';
+ $('#eInfo').textContent=L.length?`${L.length} élèves dans MesAppsEPS Prof.`:'Aucune liste d’élèves sur cet appareil : charge le fichier .xlsx (ou le .csv Pronote), ou ouvre d’abord le portail MesAppsEPS Prof dans ce navigateur.';
 }
 function listeEleves(){const c=$('#fc').value,keep=$('#fe').value;
  const r=L.filter(e=>!c||e.classe===c);
  $('#fe').innerHTML='<option value="">— Choisir —</option>'+r.map(e=>`<option value="${esc(e.id)}" ${e.id===keep?'selected':''}>${esc(e.nom.toUpperCase())} ${esc(e.prenom)}${c?'':' ('+esc(e.classe)+')'}</option>`).join('');
  cur=L.find(e=>e.id===$('#fe').value)||null}
 $('#fc').onchange=()=>{$('#fe').value='';listeEleves()};
-/* La catégorie (Filles/Garçons) suit le sexe de l'élève lu dans Pronote via Mes Apps EPS (eps-core v2.4) ; elle reste modifiable à la main. */
+/* La catégorie (Filles/Garçons) suit le sexe de l'élève lu dans Pronote via MesAppsEPS Prof (eps-core v2.4) ; elle reste modifiable à la main. */
 function appliquerSexe(){try{if(!cur||(cur.sexe!=='F'&&cur.sexe!=='M'))return '';const sx=cur.sexe==='F'?'F':'G';saisie.state.sx=sx;saisie.refresh();return sx}catch(e){return ''}}
-$('#fe').onchange=()=>{cur=L.find(e=>e.id===$('#fe').value)||null;const sx=appliquerSexe();$('#eMsg').className='rgpd ok';$('#eMsg').textContent=cur?(sx?'Catégorie réglée sur '+LS.SX[sx]+' (sexe issu de Pronote).':'⚠ Sexe non renseigné pour cet élève : choisis la catégorie à la main (ou réimporte le CSV Pronote dans Mes Apps EPS).'):''};
+$('#fe').onchange=()=>{cur=L.find(e=>e.id===$('#fe').value)||null;const sx=appliquerSexe();$('#eMsg').className='rgpd ok';$('#eMsg').textContent=cur?(sx?'Catégorie réglée sur '+LS.SX[sx]+' (sexe issu de Pronote).':'⚠ Sexe non renseigné pour cet élève : choisis la catégorie à la main (ou réimporte le CSV Pronote dans MesAppsEPS Prof).'):''};
 async function importer(f,msgEl){const m=$(msgEl);try{const r=await EPS.importFile(f);m.className='rgpd ok';m.style.fontWeight='700';
   m.textContent=`✅ ${r.add} ajouté(s), ${r.upd} mis à jour.`+(r.apps?` ${r.apps} feuille(s) d’application intégrée(s).`:'')+(r.ign?` ${r.ign} ligne(s) ignorée(s) (élève absent de la liste).`:'');
   await elevesRefresh();bilan()}catch(e){m.className='rgpd ko';m.textContent='❌ '+(e&&e.message||e)}}
@@ -44,8 +44,8 @@ $('#fileImp').onchange=e=>{const f=e.target.files[0];if(f)importer(f,'#bMsg');e.
 const saisie=LS.mount($('#saisie'),{
  getBaremes:()=>BAR,isCustom,
  provMsg:'⚠ Barème provisoire (copie du barème javelot) : saisis le barème officiel de cette épreuve dans l’onglet « Barème ».',
- getWho:()=>cur?{nom:cur.nom.toUpperCase()+' '+cur.prenom,classe:cur.classe,ok:true}:{nom:'',classe:'',ok:false,msg:'Sélectionne d’abord un élève (classe puis élève) pour enregistrer dans Mes Apps EPS.'},
- saveLabel:'💾 Enregistrer dans Mes Apps EPS',
+ getWho:()=>cur?{nom:cur.nom.toUpperCase()+' '+cur.prenom,classe:cur.classe,ok:true}:{nom:'',classe:'',ok:false,msg:'Sélectionne d’abord un élève (classe puis élève) pour enregistrer dans MesAppsEPS Prof.'},
+ saveLabel:'💾 Enregistrer dans MesAppsEPS Prof',
  onSave:async l=>{await EPS.addLigne(APP_ID,cur.id,l);return `✅ Enregistré pour ${cur.nom.toUpperCase()} ${cur.prenom} (${l['Épreuve']}, ${LS.fmt(l.Note_totale,1)}/20).`}
 });
 
