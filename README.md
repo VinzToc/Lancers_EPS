@@ -1,7 +1,7 @@
 # Lancers'Projet (espace professeur)
 PWA intégrée à MesAppsEPS Prof — identifiant d'application : `lancers`.
 Déploiement : dépôt `Lancers_EPS` → Settings → Pages → `main` / root → https://vinztoc.github.io/Lancers_EPS/
-Puis ajouter la ligne de `portails/apps_json_a_ajouter.txt` dans `apps.json` de `Mes_Apps_EPS`.
+Puis ajouter la ligne de `portails/apps_json_a_ajouter.txt` dans `apps.json` de `MesAppsEPS_Prof`.
 
 ## Fonctions
 - **Saisie** : épreuve (javelot, disque, poids), catégorie (filles/garçons), prévision M3, 6 essais, note /20 en direct (8 + 8 + 4), enregistrement dans MesAppsEPS Prof (`EPS.addLigne('lancers', …)`, mode « lignes »), fiche imprimable (Imprimer → Enregistrer au format PDF).
