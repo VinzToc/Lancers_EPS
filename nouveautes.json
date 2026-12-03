@@ -1,5 +1,14 @@
 [
  {
+  "v": "1.4.0",
+  "date": "2026-12-03",
+  "titre": "Bilans élèves par QR code et envoi dans SuiviProf",
+  "items": [
+   "Onglet Bilan : « Scanner le bilan d'un élève ». L'élève affiche son bilan de séance (performances + prévision de M3) en QR code ; la note est recalculée avec ton barème et enregistrée dans Mes Apps EPS. Enchaîne les scans élève après élève.",
+   "Onglet Bilan : « Envoyer dans SuiviProf » ajoute une colonne à la séance choisie avec, pour chaque élève, le M3, le projet (prévision), l'écart avec ce projet et la note /20 (nécessite SuiviProf 0.20.0)."
+  ]
+ },
+ {
   "v": "1.3.0",
   "date": "2026-12-03",
   "items": [

@@ -24,7 +24,16 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
  </div>
  <div id="saisie"></div>
 </section>
-<section id="t2" class="tab"><div class="card"><h2>📊 Bilan des saisies</h2>
+<section id="t2" class="tab"><div class="card"><h2>📷 Bilans des élèves (QR code)</h2>
+ <p class="rgpd" style="margin:0 0 6px">L’élève affiche son bilan de séance (performances + prévision) dans son application ; scanne son QR pour l’enregistrer ici. Les notes sont recalculées avec ton barème.</p>
+ <div class="row"><button class="btn g" id="qrScan">📷 Scanner le bilan d’un élève</button></div>
+ <p id="qrMsg" class="rgpd" style="font-weight:700"></p><div id="qrList"></div></div>
+<div class="card"><h2>🔗 Envoyer dans SuiviProf</h2>
+ <p class="rgpd" style="margin:0 0 6px">Ajoute une colonne dans une séance de SuiviProf : <b>M3</b>, <b>projet</b> (prévision), <b>écart</b> et <b>note</b> de chaque élève.</p>
+ <div class="grid2"><label>Séance du<select id="spDate"></select></label><label>Épreuve<select id="spEp"></select></label></div>
+ <p class="rgpd" id="spInfo"></p><div class="row"><button class="btn b" id="spGo">🔗 Envoyer dans SuiviProf…</button></div>
+ <p id="spMsg" class="rgpd" style="font-weight:700"></p></div>
+<div class="card"><h2>📊 Bilan des saisies</h2>
  <div class="grid2"><label>Classe<select id="bc"><option value="">Toutes les classes</option></select></label>
  <label>Épreuve<select id="be"><option value="">Toutes</option><option>Javelot</option><option>Disque</option><option>Poids</option></select></label></div>
  <p class="rgpd" id="bSum"></p>
@@ -72,11 +81,14 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
 <script src="bareme-defaut.js"></script>
 <script src="lancers-core.js"></script>
 <script src="lancers-store.js"></script>
+<script src="lancers-bilan.js"></script>
 <script src="mc-import.js"></script>
 <script src="lancers-saisie.js"></script>
 <script src="lib/qrcode.js"></script>
+<script src="lib/jsQR.js"></script>
 <script src="lib/qr-tools.js"></script>
 <script src="app-prof.js"></script>
+<script src="app-seance.js"></script>
 <script src="nouveautes.js" defer></script>
 <script src="footer.js" data-pdc="prof" defer></script>
 </body></html>
