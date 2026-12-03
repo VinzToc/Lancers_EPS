@@ -29,13 +29,14 @@ const LS=(function(){
    const bs=o.getBaremes();
    $('#lsEp',root).innerHTML=LANCERS.EPREUVES.map(e=>`<div class="pill ${e===st.ep?'on':''}" data-ep="${e}">${bs[e].emoji} ${esc(bs[e].nom)}</div>`).join('');
    $('#lsSx',root).innerHTML=['F','G'].map(s=>{const w=B().engin[s];return `<div class="pill ${s===st.sx?'on':''}" data-sx="${s}">${s==='F'?'👧':'👦'} ${SX[s]}${w?`<br><small>engin ${esc(w)}</small>`:''}</div>`}).join('');
-   const w=B().engin[st.sx];$('#lsEngin',root).textContent=w?`Engin : ${w} (${SX[st.sx].toLowerCase()}).`:'';
+   const w=B().engin[st.sx],src=o.source?o.source(st.ep):null,mc=o.isCustom(st.ep)&&src?` Barème : « ${src.nom} » (MultiConvert).`:'';
+   $('#lsEngin',root).textContent=(w?`Engin : ${w} (${SX[st.sx].toLowerCase()}).`:'')+mc;
    const prov=B().provisoire&&!o.isCustom(st.ep);$('#lsProv',root).hidden=!prov;$('#lsProv',root).textContent=prov?o.provMsg:'';
   }
   const vals=()=>[...root.querySelectorAll('.ess')].map(i=>i.value);
   function calc(){
    const B0=B(),r=LANCERS.calculer(st.ep,st.sx,vals(),$('#lsPrev',root).value,o.getBaremes());st.r=r;
-   $('#lsBadge',root).innerHTML=o.isCustom(st.ep)?'<span class="badge">barème personnalisé</span>':(B0.provisoire?'<span class="badge p">provisoire</span>':'');
+   $('#lsBadge',root).innerHTML=o.isCustom(st.ep)?`<span class="badge">${o.source&&o.source(st.ep)?'MultiConvert':'barème personnalisé'}</span>`:(B0.provisoire?'<span class="badge p">provisoire</span>':'');
    const out=$('#lsOut',root);
    if(!r){out.innerHTML='<p class="rgpd">Saisis au moins un essai valide pour voir le résultat.</p>';$('#lsSave',root).disabled=true;$('#lsPrint',root).disabled=true;return}
    $('#lsSave',root).disabled=false;$('#lsPrint',root).disabled=false;
@@ -52,7 +53,7 @@ const LS=(function(){
   function ligne(){const r=st.r,v=vals().map(LANCERS.num),B0=B(),L={Date:today(),'Épreuve':B0.nom,'Catégorie':SX[st.sx]};
    v.forEach((x,i)=>{if(x!==null&&x>0)L['Essai_'+(i+1)]=x});
    const p=LANCERS.num($('#lsPrev',root).value);if(p!==null&&p>0)L['Prévision_m']=p;
-   Object.assign(L,{'Meilleur_m':r.best,'M3_m':r.m3,'Note_meilleur':r.nb,'Note_M3':r.nm,'Note_prévision':r.np,'Note_totale':r.total,'Barème':o.isCustom(st.ep)?'personnalisé':(B0.provisoire?'provisoire':'défaut')});
+   Object.assign(L,{'Meilleur_m':r.best,'M3_m':r.m3,'Note_meilleur':r.nb,'Note_M3':r.nm,'Note_prévision':r.np,'Note_totale':r.total,'Barème':o.isCustom(st.ep)?(o.source&&o.source(st.ep)?'MultiConvert : '+String(o.source(st.ep).nom).slice(0,60):'personnalisé'):(B0.provisoire?'provisoire':'défaut')});
    if(r.ecart!==null)L['Écart_m']=r.ecart;return L}
   function fiche(){const r=st.r,w=o.getWho(),B0=B(),v=vals().map(LANCERS.num);let f=$('#fiche');if(!f){f=document.createElement('div');f.id='fiche';document.body.appendChild(f)}
    const prov=B0.provisoire&&!o.isCustom(st.ep);
@@ -65,7 +66,7 @@ const LS=(function(){
    <tr><td>Moyenne des 3 meilleurs essais (40 %)</td><td>${fmt(r.m3)} m</td><td>${fmt(r.nm,1)} / 8</td></tr>
    <tr><td>Justesse de la prévision (20 %)</td><td>écart ${r.ecart===null?'–':fmt(r.ecart)+' m'}</td><td>${fmt(r.np,1)} / 4</td></tr></table>
    <div class="tot">NOTE FINALE : ${fmt(r.total,1)} / 20</div>
-   <p class="ft">Barème : ${o.isCustom(st.ep)?'personnalisé':'par défaut'} · MesAppsEPS Prof – Lancers</p>`}
+   <p class="ft">Barème : ${o.isCustom(st.ep)?(o.source&&o.source(st.ep)?'MultiConvert « '+esc(o.source(st.ep).nom)+' »':'personnalisé'):'par défaut'} · MesAppsEPS Prof – Lancers</p>`}
   root.addEventListener('click',e=>{const p=e.target.closest('[data-ep]'),s=e.target.closest('[data-sx]');
    if(p){st.ep=p.dataset.ep;pills();calc()}if(s){st.sx=s.dataset.sx;pills();calc()}});
   root.addEventListener('input',calc);

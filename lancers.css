@@ -1,4 +1,4 @@
-/* Lancers'Projet — thème violet (palette du logo : violet profond + accent orange) */
+/* LancerPerf — thème violet (palette du logo : violet profond + accent orange) */
 :root{
  --bg0:#0d0620;--bg1:#1c0b45;--v900:#2a0a5e;--v700:#5b21b6;--v600:#6d28d9;--v500:#8b5cf6;--v400:#a78bfa;--v200:#ddd6fe;
  --or:#f9ab3c;--or2:#ff8a00;--txt:#f4f0ff;--mut:#b9aedb;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--ok:#4ade80;--ko:#ff7a8a;
@@ -81,3 +81,21 @@ td input{margin:0;padding:9px;font-size:.95rem}
  #fiche .pv{border:1px dashed #a04800;padding:2mm 3mm;font-size:10pt;margin-bottom:4mm}
  #fiche .ft{margin-top:8mm;font-size:9pt;color:#555}
 }
+
+/* Import MultiConvert */
+.mcItem{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:8px 0 0;border:1.5px solid var(--line);border-radius:14px;background:#ffffff0a;cursor:pointer;font-weight:600;color:var(--txt)}
+.mcItem:hover{background:#ffffff14}
+.mcItem input{width:auto;margin:3px 0 0;accent-color:#8b5cf6;flex:none}
+.mcItem small{display:block;font-weight:500;color:var(--mut);margin-top:2px}
+.mcItem.off{opacity:.55;cursor:not-allowed}
+.mcItem.off small.why{color:#ffd596}
+.mcItem:has(input:checked){border-color:#a78bfa;background:#8b5cf622}
+
+/* Partage par QR code */
+.qrbig{background:#fff;border-radius:20px;padding:10px;width:min(100%,62vh);justify-self:center;box-shadow:0 0 0 5px #8b5cf6,0 0 40px #8b5cf666}.qrbig svg{display:block;width:100%;height:auto}
+.qr-box h3{text-transform:none!important;letter-spacing:0!important;color:#1b0b45!important;font-size:1.25rem!important;margin:0!important}
+.qr-box .code{word-break:break-all;font-size:.74rem;max-height:120px;overflow:auto;background:#00000010;border-radius:10px;padding:8px;color:#222;margin-top:8px}
+.qr-box summary{color:#333}.qr-box textarea{color:#111;background:#fff;border:1.5px solid #cbbff0;border-radius:12px;padding:8px}
+.qr-ov{z-index:300!important}
+
+[hidden]{display:none!important}

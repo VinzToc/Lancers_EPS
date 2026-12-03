@@ -33,7 +33,20 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
   <label class="btn r" style="margin:0">📥 Importer un fichier .xlsx<input id="fileImp" type="file" accept=".csv,.xlsx" hidden></label></div>
  <p id="bMsg" class="rgpd" style="font-weight:700"></p>
 </div></section>
-<section id="t3" class="tab"><div class="card"><h2>⚙️ Barème personnalisé</h2>
+<section id="t3" class="tab">
+<div class="card"><h2>🔁 Importer un barème MultiConvert</h2>
+ <p class="rgpd" style="margin:0 0 4px">Télécharge un barème depuis la bibliothèque Vinz'Neuron (ou exporte-le de MultiConvert), puis importe le fichier .json ici. Seuls les barèmes en <b>distance (m)</b> conviennent ; leurs notes sont ramenées sur 8 points.</p>
+ <div class="row"><a class="btn b" href="https://vinztoc.github.io/vinzneuron/bibliotheque.html?app=multiconvert" target="_blank" rel="noopener">📚 Bibliothèque Vinz'Neuron ↗</a>
+  <label class="btn" style="margin:0">📂 Importer un fichier .json<input id="mcFile" type="file" accept=".json,application/json" multiple hidden></label></div>
+ <div id="mcList"></div>
+ <div id="mcApply" hidden>
+  <div class="grid2"><label>Utiliser pour l’épreuve<select id="mcEp"><option value="javelot">🎯 Javelot</option><option value="disque">🥏 Disque</option><option value="poids">⚫ Poids</option></select></label>
+  <label>Appliquer à<select id="mcCible"><option value="both">Meilleur lancer et moyenne M3</option><option value="best">Meilleur lancer seulement</option><option value="m3">Moyenne M3 seulement</option></select></label></div>
+  <p class="rgpd" id="mcInfo"></p>
+  <div class="row"><button class="btn g" id="mcGo">⬇ Charger dans l’éditeur ci-dessous</button></div></div>
+ <p id="mcMsg" class="rgpd" style="font-weight:700"></p>
+</div>
+<div class="card"><h2>⚙️ Barème personnalisé</h2>
  <p class="rgpd" style="margin:0 0 8px">Chaque ligne : la note est attribuée dès que la performance atteint le seuil (≥). Sous le premier seuil : 0. Le barème est enregistré sur cet appareil (navigateur) ; il s’applique à toutes les saisies de cette appli.</p>
  <div class="grid2"><label>Épreuve<select id="bEp"><option value="javelot">🎯 Javelot</option><option value="disque">🥏 Disque</option><option value="poids">⚫ Poids</option></select></label>
  <label>Catégorie<select id="bSx"><option value="F">Filles</option><option value="G">Garçons</option></select></label></div>
@@ -44,6 +57,12 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
  <div class="row" style="margin:0;align-self:end"><button class="btn b" id="bCopyGo">Copier vers l’épreuve affichée</button></div></div>
  <div class="row"><button class="btn b" id="bExp">⬇ Exporter le barème (.json)</button><label class="btn r" style="margin:0">⬆ Importer un barème (.json)<input id="bImp" type="file" accept=".json,application/json" hidden></label></div>
  <p id="bMsg2" class="rgpd" style="font-weight:700"></p>
+</div>
+<div class="card"><h2>📲 Partager le barème avec les élèves</h2>
+ <p class="rgpd" style="margin:0 0 4px">L’application élève a son propre barème : elle ne suit pas les changements faits ici. Affiche le QR code du barème <b>enregistré</b> : l’élève le scanne depuis son application (ou colle le code texte). Coche les épreuves à envoyer ; une épreuve « par défaut » remet le barème d’origine chez l’élève.</p>
+ <div id="shEps"></div>
+ <p class="rgpd" id="shInfo"></p>
+ <div class="row"><button class="btn g" id="shQR">📲 Afficher le QR du barème</button><button class="btn b" id="shApp">📱 QR de l’application élève</button></div>
 </div></section>
 </main>
 <p class="ver">Version <span id="ver"></span> · données stockées uniquement sur cet appareil</p>
@@ -52,7 +71,11 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
 <script src="eps-core.js"></script>
 <script src="bareme-defaut.js"></script>
 <script src="lancers-core.js"></script>
+<script src="lancers-store.js"></script>
+<script src="mc-import.js"></script>
 <script src="lancers-saisie.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="lib/qr-tools.js"></script>
 <script src="app-prof.js"></script>
 <script src="nouveautes.js" defer></script>
 <script src="footer.js" data-pdc="prof" defer></script>

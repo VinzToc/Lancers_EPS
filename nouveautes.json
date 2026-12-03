@@ -1,5 +1,14 @@
 [
  {
+  "v": "1.3.0",
+  "date": "2026-12-03",
+  "items": [
+   "Import d'un barème MultiConvert (fichier .json de la bibliothèque VinZ'Neuron) comme barème d'un lancer : onglet « Barème ».",
+   "Partage du barème avec l'application élève par QR code (ou code texte), épreuve par épreuve.",
+   "Un barème progressif (notes interpolées) est désormais possible ; une table de barème ne peut plus être vide."
+  ]
+ },
+ {
   "v": "1.2.8",
   "date": "2026-11-30",
   "items": [
