@@ -33,7 +33,7 @@ $('#fe').onchange=()=>{cur=L.find(e=>e.id===$('#fe').value)||null;const sx=appli
 async function importer(f,msgEl){const m=$(msgEl);try{const r=await EPS.importFile(f);m.className='rgpd ok';m.style.fontWeight='700';
   m.textContent=`✅ ${r.add} ajouté(s), ${r.upd} mis à jour.`+(r.apps?` ${r.apps} feuille(s) d’application intégrée(s).`:'')+(r.ign?` ${r.ign} ligne(s) ignorée(s) (élève absent de la liste).`:'');
   await elevesRefresh();bilan()}catch(e){m.className='rgpd ko';m.textContent='❌ '+(e&&e.message||e)}}
-$('#fileList').onchange=e=>{const f=e.target.files[0];if(f)importer(f,'#eMsg');e.target.value=''};
+
 $('#fileImp').onchange=e=>{const f=e.target.files[0];if(f)importer(f,'#bMsg');e.target.value=''};
 
 /* ───── Saisie (module partagé) ───── */

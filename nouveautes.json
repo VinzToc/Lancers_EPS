@@ -1,50 +1,57 @@
 [
- {
-  "v": "1.4.0",
-  "date": "2026-12-03",
-  "titre": "Bilans élèves par QR code et envoi dans SuiviProf",
-  "items": [
-   "Onglet Bilan : « Scanner le bilan d'un élève ». L'élève affiche son bilan de séance (performances + prévision de M3) en QR code ; la note est recalculée avec ton barème et enregistrée dans Mes Apps EPS. Enchaîne les scans élève après élève.",
-   "Onglet Bilan : « Envoyer dans SuiviProf » ajoute une colonne à la séance choisie avec, pour chaque élève, le M3, le projet (prévision), l'écart avec ce projet et la note /20 (nécessite SuiviProf 0.20.0)."
-  ]
- },
- {
-  "v": "1.3.0",
-  "date": "2026-12-03",
-  "items": [
-   "Import d'un barème MultiConvert (fichier .json de la bibliothèque VinZ'Neuron) comme barème d'un lancer : onglet « Barème ».",
-   "Partage du barème avec l'application élève par QR code (ou code texte), épreuve par épreuve.",
-   "Un barème progressif (notes interpolées) est désormais possible ; une table de barème ne peut plus être vide."
-  ]
- },
- {
-  "v": "1.2.8",
-  "date": "2026-11-30",
-  "items": [
-   "Le portail s'appelle désormais « MesAppsEPS Prof » (textes de l'application mis à jour)."
-  ]
- },
- {
-  "v": "1.2.7",
-  "date": "2026-11-30",
-  "items": [
-   "Nouvelle carte « Installer l'appli sur cet appareil » : installation en un geste (Chrome, Edge, Android) ou rappel des étapes sur iPhone / iPad. « Plus tard » la masque 7 jours."
-  ]
- },
- {
-  "v": "1.2.6",
-  "date": "2026-11-27",
-  "items": [
-   "Module de données élèves (eps-core) harmonisé en version 2.7 : import des classes, groupes et fichiers Excel plus fiables."
-  ]
- },
- {
-  "v": "1.2.2",
-  "date": "2026-11-23",
-  "items": [
-   "Cette fenêtre « Nouveautés » s'affiche désormais à chaque mise à jour de l'application.",
-   "Catégorie Filles / Garçons réglée automatiquement d'après le sexe issu de Pronote.",
-   "En-tête modernisé : titre aux couleurs du logo et nom officiel de l'application."
-  ]
- }
+  {
+    "v": "1.4.1",
+    "date": "2026-12-06",
+    "items": [
+      "Nouveau bandeau en haut de l'écran : « Retour vers MesAppsEPS Prof » et « 👥 Import des élèves depuis MesAppsEPS »."
+    ]
+  },
+  {
+    "v": "1.4.0",
+    "date": "2026-12-03",
+    "titre": "Bilans élèves par QR code et envoi dans SuiviProf",
+    "items": [
+      "Onglet Bilan : « Scanner le bilan d'un élève ». L'élève affiche son bilan de séance (performances + prévision de M3) en QR code ; la note est recalculée avec ton barème et enregistrée dans Mes Apps EPS. Enchaîne les scans élève après élève.",
+      "Onglet Bilan : « Envoyer dans SuiviProf » ajoute une colonne à la séance choisie avec, pour chaque élève, le M3, le projet (prévision), l'écart avec ce projet et la note /20 (nécessite SuiviProf 0.20.0)."
+    ]
+  },
+  {
+    "v": "1.3.0",
+    "date": "2026-12-03",
+    "items": [
+      "Import d'un barème MultiConvert (fichier .json de la bibliothèque VinZ'Neuron) comme barème d'un lancer : onglet « Barème ».",
+      "Partage du barème avec l'application élève par QR code (ou code texte), épreuve par épreuve.",
+      "Un barème progressif (notes interpolées) est désormais possible ; une table de barème ne peut plus être vide."
+    ]
+  },
+  {
+    "v": "1.2.8",
+    "date": "2026-11-30",
+    "items": [
+      "Le portail s'appelle désormais « MesAppsEPS Prof » (textes de l'application mis à jour)."
+    ]
+  },
+  {
+    "v": "1.2.7",
+    "date": "2026-11-30",
+    "items": [
+      "Nouvelle carte « Installer l'appli sur cet appareil » : installation en un geste (Chrome, Edge, Android) ou rappel des étapes sur iPhone / iPad. « Plus tard » la masque 7 jours."
+    ]
+  },
+  {
+    "v": "1.2.6",
+    "date": "2026-11-27",
+    "items": [
+      "Module de données élèves (eps-core) harmonisé en version 2.7 : import des classes, groupes et fichiers Excel plus fiables."
+    ]
+  },
+  {
+    "v": "1.2.2",
+    "date": "2026-11-23",
+    "items": [
+      "Cette fenêtre « Nouveautés » s'affiche désormais à chaque mise à jour de l'application.",
+      "Catégorie Filles / Garçons réglée automatiquement d'après le sexe issu de Pronote.",
+      "En-tête modernisé : titre aux couleurs du logo et nom officiel de l'application."
+    ]
+  }
 ]
