@@ -1,5 +1,12 @@
 [
   {
+    "v": "1.4.3",
+    "date": "2026-12-07",
+    "items": [
+      "Ouverture directe depuis SuiviProf (« + » → 📲 Bilan d'application) : la fenêtre d'envoi s'ouvre toute seule, avec la classe et la séance du carnet déjà choisies. (onglet Bilan, carte « Envoyer dans SuiviProf » mise en évidence)"
+    ]
+  },
+  {
     "v": "1.4.2",
     "date": "2026-12-06",
     "items": [

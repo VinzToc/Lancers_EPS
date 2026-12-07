@@ -45,17 +45,20 @@ async function spEps(){const D=await spData(),d=$('#spDate').value,eps=[...new S
  const n=D.filter(x=>String(x.l.Date)===d&&x.l['Épreuve']===sel.value).length;$('#spInfo').textContent=n?`${n} élève(s) avec une saisie ce jour-là.`:'Aucune saisie.';$('#spGo').disabled=!n}
 $('#spDate').onchange=spEps;
 function lireCarnet(){try{return JSON.parse(localStorage.getItem(SPK)||'null')}catch(e){return null}}
+/* Ouverture depuis SuiviProf (« + » → Bilan d'application) : ?sp={"cl":classe,"sid":séance} → onglet Bilan, classe et séance présélectionnées */
+const SPQ=(()=>{try{return JSON.parse(new URLSearchParams(location.search).get('sp')||'null')}catch(e){return null}})();
+if(SPQ)addEventListener('load',()=>setTimeout(()=>{document.querySelector('nav button[data-t=t2]')?.click();const c=$('#spGo').closest('.card');c.scrollIntoView({behavior:'smooth',block:'center'});c.style.outline='3px solid #1f9d55';c.style.outlineOffset='3px'},700));
 $('#spGo').onclick=async()=>{const date=$('#spDate').value,epn=$('#spEp').value;if(!date||!epn)return;
  const K=lireCarnet();if(!K||!K.classes||!Object.keys(K.classes).length)return modal(`<h3>SuiviProf introuvable</h3><p style="color:#333">Aucun carnet SuiviProf sur cet appareil. Ouvre <b>SuiviProf</b> depuis Mes Apps EPS dans ce navigateur, crée la classe et ses séances, puis reviens ici.</p><button class="btn b" data-x>Fermer</button>`);
  const D=(await spData()).filter(x=>String(x.l.Date)===date&&x.l['Épreuve']===epn),cls=Object.keys(K.classes).sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
- const fit=cl=>D.filter(x=>inCl(x.e,cl)).length;let best=cls[0],bs=-1;cls.forEach(c=>{const v=fit(c);if(v>bs){bs=v;best=c}});
+ const fit=cl=>D.filter(x=>inCl(x.e,cl)).length;let best=cls[0],bs=-1;cls.forEach(c=>{const v=fit(c);if(v>bs){bs=v;best=c}});if(SPQ&&cls.includes(SPQ.cl))best=SPQ.cl;
  const seances=cl=>(K.classes[cl].cycles||[]).flatMap(c=>(c.seances||[]).filter(x=>!x.annulee).map(x=>({c,x}))).sort((a,b)=>String(a.x.date).localeCompare(String(b.x.date)));
  const exist=cl=>{for(const c of K.classes[cl].cycles||[])for(const x of c.seances||[])for(const col of x.cols||[])if(col.type==='lancers'&&col.o&&col.o.ep===epn&&col.o.date===date)return{c,x,col};return null};
  modal(`<h3>Envoyer dans SuiviProf</h3><p style="margin:0;color:#333;font-size:.9rem">Colonne « ${esc(epn)} » du ${esc(frD(date))} : M3, projet (prévision), écart avec le projet et note /20. Colonne informative, hors moyennes.</p>
   <label>Classe<select id="spcl">${cls.map(c=>`<option ${c===best?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
   <label>Séance<select id="spse"></select></label><div id="spi" class="rgpd"></div>
   <div class="row"><button class="btn g" id="spok">Envoyer</button><button class="btn r" data-x>Annuler</button></div>`,ov=>{
-  const upd=()=>{const cl=ov.querySelector('#spcl').value,L2=seances(cl),ex=exist(cl),pre=ex?ex.x.id:(L2.find(o=>o.x.date===date)||{}).x?.id;
+  const upd=()=>{const cl=ov.querySelector('#spcl').value,L2=seances(cl),ex=exist(cl),pre=ex?ex.x.id:SPQ&&SPQ.cl===cl&&L2.some(o=>o.x.id===SPQ.sid)?SPQ.sid:(L2.find(o=>o.x.date===date)||{}).x?.id;
    ov.querySelector('#spse').innerHTML=L2.length?L2.map(o=>`<option value="${esc(o.x.id)}" ${o.x.id===pre?'selected':''}>${esc(frD(o.x.date))}${o.x.titre?' · '+esc(o.x.titre):''} · ${esc(o.c.nom||'')}</option>`).join(''):'<option value="">Aucune séance dans cette classe</option>';
    const n=fit(cl);ov.querySelector('#spi').className='rgpd '+(n?'ok':'ko');
    ov.querySelector('#spi').textContent=(ex?'Cette colonne existe déjà (séance du '+frD(ex.x.date)+') : elle sera mise à jour. ':!L2.some(o=>o.x.date===date)?'Aucune séance le '+frD(date)+' dans cette classe : choisis la séance. ':'')+`${n} élève(s) de ${cl} avec une saisie.`};
