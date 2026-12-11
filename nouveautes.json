@@ -1,5 +1,12 @@
 [
   {
+    "v": "1.4.5",
+    "date": "2026-12-11",
+    "items": [
+      "Le scanner recompose automatiquement les suites de QR qui défilent sur l'écran de l'élève."
+    ]
+  },
+  {
     "v": "1.4.4",
     "date": "2026-12-10",
     "items": [
